@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
 
 # ── Finding category (maps to columns in the vulnerability report) ──────────
@@ -159,12 +159,16 @@ class VulnerabilityReport(BaseModel):
         findings = [f for r in self.results for f in r.findings]
         return sorted(findings, key=lambda f: f.rank())
 
+    @computed_field
+    @property
     def class_counts(self) -> dict[str, int]:
         counts: dict[str, int] = {fc.value: 0 for fc in FindingClass}
         for f in self.all_findings:
             counts[f.finding_class.value] += 1
         return counts
 
+    @computed_field
+    @property
     def severity_counts(self) -> dict[str, int]:
         counts: dict[str, int] = {s.value: 0 for s in Severity}
         for f in self.all_findings:

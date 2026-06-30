@@ -204,7 +204,7 @@ def create_pr(
 
     # Collect labels
     labels = ["security", "repo-doctor"]
-    class_counts = report.class_counts()
+    class_counts = report.class_counts
     labels += [cls for cls, cnt in class_counts.items() if cnt > 0 and cls in _LABEL_COLORS]
 
     pr = repo.create_pull(

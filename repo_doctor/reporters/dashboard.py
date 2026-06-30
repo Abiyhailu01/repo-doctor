@@ -66,7 +66,7 @@ def _render_header(report: VulnerabilityReport) -> None:
 # ── bucket summary (matches the diagram columns) ─────────────────────────────
 
 def _render_bucket_summary(report: VulnerabilityReport) -> None:
-    counts = report.class_counts()
+    counts = report.class_counts
     console.print(Rule("[bold]Vulnerability Report — Finding Buckets[/]", style="cyan"))
 
     table = Table(box=box.ROUNDED, show_header=False, padding=(0, 2))
@@ -198,8 +198,8 @@ def render(report: VulnerabilityReport) -> None:
             border_style="green",
         ))
     else:
-        critical = report.severity_counts().get(Severity.CRITICAL.value, 0)
-        high     = report.severity_counts().get(Severity.HIGH.value, 0)
+        critical = report.severity_counts.get(Severity.CRITICAL.value, 0)
+        high     = report.severity_counts.get(Severity.HIGH.value, 0)
         console.print(Panel(
             f"[bold bright_red]✗ {critical} CRITICAL  {high} HIGH findings require remediation.[/]\n"
             "[dim]Run:  repo-doctor remediate  to let LifecycleAI open a fix PR.[/]",
