@@ -1,0 +1,6 @@
+# Old pinned requirements — intentionally outdated for lifecycle scanner tests
+requests==2.20.0
+flask==1.0.0
+django==2.2.0
+cryptography==2.8
+pyyaml==5.1
